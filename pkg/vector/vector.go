@@ -21,6 +21,7 @@ type SearchRequest struct {
 }
 
 type VectorStore interface {
+	EnsureCollection(ctx context.Context, collection string, vectorSize int) error
 	Upsert(ctx context.Context, collection string, points []Point) error
 	Search(ctx context.Context, req SearchRequest) ([]types.SearchResult, error)
 }

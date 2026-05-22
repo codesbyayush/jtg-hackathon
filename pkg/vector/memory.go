@@ -17,6 +17,15 @@ func NewMemoryStore() *MemoryStore {
 	return &MemoryStore{collections: map[string][]Point{}}
 }
 
+func (s *MemoryStore) EnsureCollection(_ context.Context, collection string, _ int) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if _, ok := s.collections[collection]; !ok {
+		s.collections[collection] = nil
+	}
+	return nil
+}
+
 func (s *MemoryStore) Upsert(_ context.Context, collection string, points []Point) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()

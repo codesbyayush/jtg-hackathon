@@ -12,6 +12,7 @@ import (
 	vectoradapter "ai-sre-platform/services/rag-service/internal/adapters/vector"
 	"ai-sre-platform/services/rag-service/internal/app"
 	httpadapter "ai-sre-platform/services/rag-service/internal/ports/http"
+
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -30,6 +31,10 @@ func main() {
 	_ = sqlc.New(pool)
 	llmProvider := llmadapter.NewGeminiProvider(cfg.GeminiAPIKey, cfg.GeminiModel)
 	vectorStore := vectoradapter.NewQdrantStore(cfg.QdrantURL)
+
+	if err := vectorStore.EnsureCollection(ctx, "sre_knowledge", cfg.EmbeddingDimensions); err != nil {
+		logger.Warn("ensure collection failed (may already exist)", "error", err)
+	}
 
 	svc := app.NewService(llmProvider, vectorStore)
 	server := &http.Server{Addr: cfg.HTTPAddr, Handler: httpadapter.NewHandler(svc).Routes()}
