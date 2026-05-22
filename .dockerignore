@@ -1,0 +1,8 @@
+.git
+.env
+tmp
+bin
+dist
+coverage.out
+postgres-data
+qdrant-data
