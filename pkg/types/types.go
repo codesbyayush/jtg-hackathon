@@ -35,6 +35,18 @@ type SearchResult struct {
 	Score    float32        `json:"score"`
 	Content  string         `json:"content"`
 	Metadata map[string]any `json:"metadata,omitempty"`
+	Citation *Citation      `json:"citation,omitempty"`
+}
+
+type Citation struct {
+	DocumentID string         `json:"document_id,omitempty"`
+	ChunkID    string         `json:"chunk_id,omitempty"`
+	Title      string         `json:"title,omitempty"`
+	SourceURI  string         `json:"source_uri,omitempty"`
+	Service    string         `json:"service,omitempty"`
+	System     string         `json:"system,omitempty"`
+	Type       string         `json:"type,omitempty"`
+	Metadata   map[string]any `json:"metadata,omitempty"`
 }
 
 type RCAAnswer struct {

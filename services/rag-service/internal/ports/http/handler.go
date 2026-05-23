@@ -19,6 +19,7 @@ func (h *Handler) Routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /v1/index", h.index)
 	mux.HandleFunc("POST /v1/search", h.search)
+	mux.HandleFunc("/mcp", h.mcp)
 	return mux
 }
 
